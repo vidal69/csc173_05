@@ -2,8 +2,8 @@
 
 Pair number:
 
-- Partner 1: (name, student ID, AI tool)
-- Partner 2: (name, student ID, AI tool)
+- Partner 1: Vidal (student ID: ___, AI tool: ___)
+- Partner 2: Ronan (student ID: ___, AI tool: ___)
 - Partner 3 (group of 3 only):
 
 ---
