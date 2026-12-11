@@ -2,7 +2,7 @@
 
 Pair number: — (no pair number assigned)
 
-- Partner 1: Vidal (student ID: ___, AI tool: Claude)
+- Partner 1: Vidal (student ID: 2023-0120, AI tool: Claude)
 - Partner 2: Ronan (student ID: 2023-0638, AI tool: DeepSeek V4.1 Flash)
 - Partner 3 (group of 3 only):
 
