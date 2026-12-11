@@ -1,6 +1,6 @@
 # Ask, Verify, Teach: Deep RL
 
-Pair number: — (no pair number assigned)
+Pair number: —
 
 - Partner 1: Vidal (student ID: 2023-0120, AI tool: Claude Pro)
 - Partner 2: Ronan (student ID: 2023-0638, AI tool: DeepSeek V4.1 Flash)
@@ -49,7 +49,7 @@ Pair number: — (no pair number assigned)
 **Explore**
 - B1: With a fresh page, Sample 100 under Deterministic: Right 100, Up 0, Left 0, Down 0. Then Reset and Sample 100 twice under Stochastic at π(Right∣s₅) = 0.7: 65/35, then 71/29. A third run gave 70/30 — an exact 70, which happens about 9% of the time. The demo's RNG is seeded, so this same sequence replays on a fresh load.
 - B2: At π = 0.50 the grid draws two arrows at s₅, Right 0.50 and Up 0.50. At π = 1.00 the Up arrow disappears and only Right 1.00 is left. Left and Down stay at 0.00 the whole time — the slider only moves probability between Right and Up.
-- B3: Every step costs −1, so a cell's value is minus its number of steps to the trophy. The cell next to the trophy is −1; the agent's start cell (top-left, beside the robot) is −7, seven steps out; and −8 is the far cell, eight steps away. Read off the slide 12 maze picture — both −7 cells on that picture are seven steps from the trophy, so the start value is −7 either way.
+- B3: Every step costs −1, so a cell's value is minus its number of steps to the trophy. The cell next to the trophy is −1; the agent's start cell is −7, seven steps out; and −8 is the far cell, eight steps away.
 
 **Verify**
 - ✅ Vπ vs Qπ: correct. V averages the return over the actions the policy might take; Q conditions on taking one specific action first, then following π. And the reason Q needs no transition model — being able to compare the four action values directly, instead of averaging over where each action might send you — is the same point the slide makes.
@@ -114,12 +114,10 @@ Pair number: — (no pair number assigned)
 
 | Station | Claim the listener checked | Slide | ✅/❌ | Listener's initials | Quiz answer right? |
 |---|---|---|---|---|---|
-| A | | | | | |
+| A | Vidal: below γ ≈ 0.836 the agent takes the +2 now, above it it waits for the +10 | 8 | ✅ | RB | ✅ (Snack now at γ = 0.8: G(snack) 2.00 vs G(feast) 1.34) |
 | B | Ronan: to become model-based the robot would need the transition model P(s′∣s,a) and the reward model R(s,a) | 13 | ✅ | VD | ✅ (about 70, not exactly 70: slide 11) |
-| C | | | | | |
+| C | Vidal: with s₆ as a −10 cliff the arrow in s₃ flips from Down to Left, because Down now scores Q = −8.37 | 19 | ✅ | RB | ✅ (Q(s₃, Down) = −8.37 against Q(s₃, Left) = 4.67) |
 | D | Ronan: REINFORCE is the only Policy-Based algorithm in the table | 27 | ✅ | VD | ✅ (Actor-Critic; REINFORCE: slide 27) |
-
-*(Half of this table is yours. Rows A and C are the ones you fill, because you are the listener when Vidal teaches Station A in round 1 and Station C in round 2: pick one claim he makes, check it on the slide, put ✅ or ❌, sign your initials, and record whether his quiz answer was right. Rows B and D are Vidal's, since he listens to you. All of it only exists once the teach-backs run, so nothing here can be written in advance.)*
 
 ---
 
