@@ -2,7 +2,7 @@
 
 Pair number: — (no pair number assigned)
 
-- Partner 1: Vidal (student ID: ___, AI tool: ___)
+- Partner 1: Vidal (student ID: ___, AI tool: Claude)
 - Partner 2: Ronan (student ID: 2023-0638, AI tool: DeepSeek V4.1 Flash)
 - Partner 3 (group of 3 only):
 
@@ -25,19 +25,22 @@ Pair number: — (no pair number assigned)
 ## Station A. The RL problem (Partner 1, slides 3–8)
 
 **Explore**
-- A1:
-- A2:
-- A3:
+- A1: First reached the trophy in **episode 8** (57 steps). It reached the trophy **10 times out of the last 10 at episode 25** (episodes 16–25 all succeeded, exploration ε had dropped to 0.08). The final route takes **16 steps**, the shortest path the slide shows. The demo is random, so a different run gives slightly different episode numbers.
+- A2: Trajectory: S₀ (level start), A₀ = Right, R₁ = 0, S₁ (enemy ahead), A₁ = Jump, R₂ = +1, S₂ (coin above), A₂ = Jump, R₃ = +5, S₃ (pipe ahead), A₃ = Right, R₄ = 0, S₄ (flag in sight), A₄ = Right, R₅ = +10, S₅ (episode ends). **Total reward = 16** (0 + 1 + 5 + 0 + 10).
+- A3: The switch from *Feast later* to *Snack now* is at **γ ≈ 0.836** (slide text). At γ = 0.8: G(snack) = 2.00, G(feast) = 10 × 0.134 = **1.34**, so Snack now. At γ = 0.9: G(snack) = 2.00, G(feast) = 10 × 0.387 = **3.87**, so Feast later.
 
 **Verify** (each checkable AI answer, ✅/❌ and why)
--
+- ✅ Markov property + γ analogy: chess (the board is enough, slide 7's own example) is a correct "holds" case. A ball's position from one photo without its speed is a correct "does not hold" case. The γ analogy (a reward you wait for is worth less, like money that arrives later) matches slide 8: at γ = 0.9 the +10 nine steps away is worth 3.87 and beats the +2, at γ = 0.8 it is worth only 1.34 and loses.
+- ✅ G₀ = 11.511. Term by term with a calculator: 0 + 0.9 × 1 + 0.81 × 5 + 0.729 × 0 + 0.6561 × 10 = 0 + 0.9 + 4.05 + 0 + 6.561 = 11.511.
+- ✅ Why Rₜ₊₁ and not Rₜ: the reward is the environment's response to action Aₜ, so it arrives together with the next state Sₜ₊₁. It is checked against slide 6, which says "Reward (Rt+1) … received after the action At is taken", and against the A2 trajectory, where A₀ is followed by R₁.
+- ✅ Trial and error: the slide 5 robot failed in 7 of its first 7 episodes, first succeeded in episode 8 and then got steadily better. That matches "learns by trying and getting feedback", but it is no proof the AI was right about everything it said.
 
 **Summary (3 bullets, own words)**
-1.
-2.
-3.
+1. An RL agent has no teacher: it looks at the state, picks an action, and the environment sends back a reward and a new state. The reward is the only learning signal, so the robot learned the maze by failing first (first trophy in episode 8) and only got the 16-step route after about 25 episodes.
+2. The reward for action Aₜ is written Rₜ₊₁ because it comes back with the next state, so the trajectory reads S₀, A₀, R₁, S₁, A₁, R₂ and so on.
+3. The return Gₜ adds up all future rewards, each one multiplied by γ for every step of waiting. With the +2 now vs +10 nine steps later example, γ below about 0.836 makes the agent take the +2, and above it the agent waits for the +10.
 
-**Quiz question for Partner 2** (answer at the bottom of this file):
+**Quiz question for Partner 2** (answer at the bottom of this file): On slide 8, with γ = 0.8, which does the agent prefer, Snack now or Feast later, and what are G(snack) and G(feast)?
 
 ---
 
@@ -65,19 +68,23 @@ Pair number: — (no pair number assigned)
 ## Station C. Grid World by hand (Partner 1, slides 15–20)
 
 **Explore**
-- C1:
-- C2:
-- C3:
+- C1: From **s₈**, Right × 100: **93 went as intended** (to s₉), 7 slipped; the average reward was 9.30 (the expected 90 / 9.0 with random luck). From **s₃**, Right × 100: 91 hit the wall, average reward **−0.91**. It is negative because s₃ is in the top-right corner, so Right pushes into the edge 90% of the time (−1 and the agent stays), and the 10% slips go to s₆ and s₂, which give 0. The expected reward is about 0.9 × (−1) = −0.9. These counts vary from run to run.
+- C2: The four action values for s₈ (first sweep, all V = 0): **Right 9.00, Up 0.50, Left 0.50, Down −0.57**.
+- C3: Slip 10%, γ = 0.9, no cliff (converged after 15 sweeps): **V(s₁) = 6.96, V(s₅) = 8.68, V(s₈) = 9.78**. With **s₆ is a cliff** ticked (converged after 17 sweeps): **V(s₃) = 4.67** and the arrow in s₃ points **Left** (without the cliff it points Down).
 
 **Verify**
--
+- ✅ Q(s₈, a) from the AI: Right = 0.9 × (10 + 0.9 × 0) + 0.05 × 0 + 0.05 × 0 = **9.0**; Up = 0.9 × 0 + 0.05 × 0 + 0.05 × 10 = **0.5**; Left = 0.9 × 0 + 0.05 × 0 + 0.05 × 10 = **0.5**; Down = 0.9 × (−1) + 0.033 × 0 + 0.033 × 0 + 0.033 × 10 = **−0.567**. All four match my C2 numbers (and the slide 18 numbers).
+- ✅ Cliff explanation: with s₆ a cliff the value of Down from s₃ becomes 0.9 × (−10) + 0.1 × 0.9 × V(s₂) = −9 + 0.63 = **−8.37**, while Left stays safe at **4.67**. That matches what I saw in C3 (arrow flips from Down to Left, V(s₃) falls to 4.67). A slip next to the cliff is too costly, so the agent takes the longer route.
+- ✅ Slide 19 with the cliff on, clicking s₃ gives **Q(s₃, Down) = −8.370**, **Q(s₃, Left) = 4.666**, **Q(s₃, Right) = Q(s₃, Up) = 2.694**. This is exactly what the AI predicted (−8.37). I also re-ran value iteration in Python and got the same values.
+- ✅ Why V(s₉) = 10 but a future value of 0.0: s₉ is the terminal state, so the +10 is the reward for entering it and nothing is collected after the episode ends, so the γ × V(s₉) term is 0. Slide 18's own speaker note says the same. The slide's wording "V(s9) = 10" is a loose label for that reward.
+- ❓ The AI had to be told the slip rule (10% shared equally among the other neighbouring squares, not counting off-grid squares). It is the slide 16 demo that says in-grid neighbours only (for s₃ Right: 5% s₆, 5% s₂), so I checked that on the slide.
 
 **Summary (3 bullets, own words)**
-1.
-2.
-3.
-
-**Quiz question for Partner 2** (answer at the bottom of this file):
+1. In Grid World the agent moves as intended only 90% of the time, so a plan is not enough: from s₈ Right reached the goal 93 times out of 100, and from s₃ Right gave −0.91 on average because it bumps into the edge.
+2. The Bellman equation scores each action as a weighted average of (reward now + γ × value of where I land). From s₈ that gives Right 9.0, Up 0.5, Left 0.5, Down −0.57, and repeating it on every square (value iteration) gives V values like 8.68 for s₅ and 9.78 for s₈.
+3. A cliff changes the best policy: with s₆ as a −10 cliff, the arrow in s₃ flips from Down (Q = 8.62) to Left (Q = 4.67) because Down now has Q = −8.37. The agent prefers a longer safe route to a short risky one.
+ 
+**Quiz question for Partner 2** (answer at the bottom of this file): On slide 19 with γ = 0.9, slip 10% and s₆ as a cliff, what is Q(s₃, Down) after you click s₃, and is it better or worse than Q(s₃, Left)?
 
 ---
 
@@ -142,7 +149,7 @@ Pair number: — (no pair number assigned)
 
 ## Quiz answers
 
-- Station A quiz:
+- Station A quiz: **Snack now.** At γ = 0.8: G(snack) = 2 × 0.8⁰ = 2.00 and G(feast) = 10 × 0.8⁹ = 10 × 0.134 = 1.34, so 2.00 > 1.34 (the switch is at γ ≈ 0.836).
 - Station B quiz: **About** 70, not guaranteed. Each of the 100 samples is a random draw, so the count varies around 70 — three runs gave 65, 71 and 70. An exact 70 happens about 9% of the time, so "about 70" is the honest answer.
-- Station C quiz:
+- Station C quiz: **Q(s₃, Down) = −8.37**, which is much worse than Q(s₃, Left) = 4.67 (= 0.9 × (−10) + 0.1 × 0.9 × V(s₂) with V(s₂) = 7.00).
 - Station D quiz: **Actor-Critic.** The only Policy-Based algorithm in that table is REINFORCE.

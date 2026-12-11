@@ -2,11 +2,16 @@
 
 Marks: ✅ verified, ❌ wrong, ❓ couldn't check.
 
-## Partner 1: Vidal (tool: …)
+## Partner 1: Vidal (tool: Claude)
 
 | # | Station | Prompt | Answer in 1–2 lines | ✅ / ❌ / ❓ |
 |---|---|---|---|---|
-| 1 | A | | | |
+| 1 | A | Slide 7 text pasted; explain the Markov property with one example where it holds and one where it does not, then γ with one everyday analogy, under 200 words | Holds: chess (the board is enough). Does not hold: a ball's position from one photo without its speed. γ: money or a reward that arrives later is worth less to you, so a patient person has a γ near 1. | ✅ chess matches slide 7; the γ analogy matches slide 8 (γ = 0.9: feast 3.87 > snack 2.00; γ = 0.8: feast 1.34 < snack 2.00) |
+| 2 | A | R₁ = 0, R₂ = +1, R₃ = +5, R₄ = 0, R₅ = +10, compute G₀ with γ = 0.9, every term | 0 + 0.9 × 1 + 0.81 × 5 + 0.729 × 0 + 0.6561 × 10 = 0 + 0.9 + 4.05 + 0 + 6.561 = 11.511 | ✅ each term checked with a calculator and in Python |
+| 3 | A | Why is the reward for action Aₜ written Rₜ₊₁ and not Rₜ? | The environment answers action Aₜ, so the reward comes together with the next state Sₜ₊₁; Rₜ was already received after the previous action. | ✅ slide 6 says Rt+1 is received after At; the trajectory S₀, A₀, R₁, S₁ shows the same order |
+| 4 | C | Grid World setup with the slip rule told explicitly; compute Q(s₈, a) for Right, Up, Left, Down, every term | Right 9.0, Up 0.5, Left 0.5, Down −0.567 (Down = 0.9 × (−1) + 0.033 × 10) | ✅ all four equal my C2 numbers and slide 18 |
+| 5 | C | s₆ becomes a cliff (−10, episode ends); why does the best action in s₃ change from Down to Left? | Down enters s₆ with 90% (−10) so Q(s₃, Down) = −9 + 0.63 = −8.37; Left stays safe at 4.67, so the agent takes the longer route. | ✅ slide 19 with the cliff on shows Q(s₃, Down) = −8.370, Q(s₃, Left) = 4.666 and the arrow flips to Left |
+| 6 | C | Why does slide 18 say "V(s9) = 10" but use 0.0 for s₉'s future value? | s₉ is terminal: the +10 is the reward for entering it and the episode ends, so there is no future value to add. | ✅ slide 18's speaker note says the same; the slide label "V(s9) = 10" is loose wording for that reward |
 
 ## Partner 2: Ronan (tool: DeepSeek V4.1 Flash)
 
