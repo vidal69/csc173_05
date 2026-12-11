@@ -115,9 +115,9 @@ Pair number: — (no pair number assigned)
 | Station | Claim the listener checked | Slide | ✅/❌ | Listener's initials | Quiz answer right? |
 |---|---|---|---|---|---|
 | A | | | | | |
-| B | Ronan: to become model-based the robot would need the transition model P(s′∣s,a) and the reward model R(s,a) | 13 | ✅ | | ✅ (about 70, not exactly 70: slide 11) |
+| B | Ronan: to become model-based the robot would need the transition model P(s′∣s,a) and the reward model R(s,a) | 13 | ✅ | VD | ✅ (about 70, not exactly 70: slide 11) |
 | C | | | | | |
-| D | Ronan: REINFORCE is the only Policy-Based algorithm in the table | 27 | ✅ | | ✅ (Actor-Critic; REINFORCE: slide 27) |
+| D | Ronan: REINFORCE is the only Policy-Based algorithm in the table | 27 | ✅ | VD | ✅ (Actor-Critic; REINFORCE: slide 27) |
 
 *(Half of this table is yours. Rows A and C are the ones you fill, because you are the listener when Vidal teaches Station A in round 1 and Station C in round 2: pick one claim he makes, check it on the slide, put ✅ or ❌, sign your initials, and record whether his quiz answer was right. Rows B and D are Vidal's, since he listens to you. All of it only exists once the teach-backs run, so nothing here can be written in advance.)*
 
