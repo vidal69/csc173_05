@@ -2,7 +2,7 @@
 
 Marks: ✅ verified, ❌ wrong, ❓ couldn't check.
 
-## Partner 1: Vidal (tool: Claude)
+## Partner 1: Vidal (tool: Claude Pro)
 
 | # | Station | Prompt | Answer in 1–2 lines | ✅ / ❌ / ❓ |
 |---|---|---|---|---|
