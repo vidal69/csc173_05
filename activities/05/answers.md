@@ -11,9 +11,9 @@ Pair number: — (no pair number assigned)
 ## Warm-up (each partner, before comparing)
 
 **Partner 1:**
-- W1:
-- W2: γ ≈
-- W3:
+- W1: Only a reward, one number saying how good its last action was. Nobody tells it which action was the right one, so it has to work that out by trying.
+- W2: γ ≈ 0.84 (10 × γ⁹ = 2 → γ⁹ = 0.2 → γ ≈ 0.836; above that it waits for the +10, below it takes the +2)
+- W3: I would take the longer path through the middle. With a 10% slip, walking next to a cliff means a slip can cost a big penalty, and the middle route avoids that, so its expected reward is higher even though it takes more steps.
 
 **Partner 2:**
 - W1: One number — the reward for the action it just took. Nobody tells it the right action, so it has to work out which moves were good from the scores alone.
@@ -115,9 +115,9 @@ Pair number: — (no pair number assigned)
 | Station | Claim the listener checked | Slide | ✅/❌ | Listener's initials | Quiz answer right? |
 |---|---|---|---|---|---|
 | A | | | | | |
-| B | | | | | |
+| B | Ronan: to become model-based the robot would need the transition model P(s′∣s,a) and the reward model R(s,a) | 13 | ✅ | | ✅ (about 70, not exactly 70: slide 11) |
 | C | | | | | |
-| D | | | | | |
+| D | Ronan: REINFORCE is the only Policy-Based algorithm in the table | 27 | ✅ | | ✅ (Actor-Critic; REINFORCE: slide 27) |
 
 *(Half of this table is yours. Rows A and C are the ones you fill, because you are the listener when Vidal teaches Station A in round 1 and Station C in round 2: pick one claim he makes, check it on the slide, put ✅ or ❌, sign your initials, and record whether his quiz answer was right. Rows B and D are Vidal's, since he listens to you. All of it only exists once the teach-backs run, so nothing here can be written in advance.)*
 
@@ -134,10 +134,10 @@ Pair number: — (no pair number assigned)
 ## Exit ticket (each partner alone, no AI)
 
 **Partner 1:**
-- E1:
-- E2:
-- E3:
-- E4:
+- E1: The four things are the agent, the environment, the action, and the reward (together with the state the environment returns). The **reward** is the agent's only learning signal.
+- E2: Three steps from now it is weighted by γ³: 0.9³ × 10 = 0.729 × 10 = **7.29**, which is **less** than 8. So +8 right now is worth more.
+- E3: Because every move can slip 10% of the time, a path next to the cliff risks a −10 slip, so the longer route through the centre has the higher expected return (on slide 19, Q(s₃, Down) = −8.37 vs Q(s₃, Left) = 4.67).
+- E4: Because the number of states is far too big: an 84 × 84 Atari frame has about 10^16,992 possible states, so the table cannot be stored and the agent would never see the same state twice. A **neural network** replaces the table and generalises between similar states.
 
 **Partner 2:**
 - E1: State, action, reward and next state (plus the transition that links them). The **reward** is the only learning signal — it is the only feedback that says the last action was good or bad.
